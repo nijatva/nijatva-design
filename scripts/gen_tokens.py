@@ -46,8 +46,89 @@ def dimens_xml(tokens: dict) -> str:
     for name, t in tokens["type"].items():
         lines.append(f'    <dimen name="nj_text_{name}">{t["size"]}sp</dimen>')
         lines.append(f'    <dimen name="nj_line_{name}">{t["lineHeight"]}sp</dimen>')
+    for name, dp in tokens.get("size", {}).items():
+        lines.append(f'    <dimen name="nj_size_{name}">{dp}dp</dimen>')
     lines.append(f'    <dimen name="nj_touch_min">{tokens["touchTargetMinDp"]}dp</dimen>')
     lines.append("</resources>")
+    return "\n".join(lines) + "\n"
+
+
+def styles_xml(tokens: dict) -> str:
+    """Framework-only styles, so a Java/View app gets the same screen skeleton as a
+    Compose app without AppCompat. Every value comes from a token."""
+    r = tokens["radius"]
+    sp = tokens["spacing"]
+    lines = ['<?xml version="1.0" encoding="utf-8"?>', HEADER.strip(), "<resources>"]
+    lines += [
+        '    <style name="NijaTheme" parent="@android:style/Theme.Material.NoActionBar">',
+        '        <item name="android:windowBackground">@color/nj_bg</item>',
+        '        <item name="android:colorAccent">@color/nj_accent</item>',
+        '        <item name="android:statusBarColor">@color/nj_bg</item>',
+        '        <item name="android:navigationBarColor">@color/nj_bg</item>',
+        '        <item name="android:textColorPrimary">@color/nj_text</item>',
+        '        <item name="android:textColorSecondary">@color/nj_text_muted</item>',
+        '    </style>',
+        '    <style name="NijaTopBar">',
+        f'        <item name="android:minHeight">@dimen/nj_size_topBar</item>',
+        f'        <item name="android:paddingStart">@dimen/nj_space_l</item>',
+        f'        <item name="android:paddingEnd">@dimen/nj_space_l</item>',
+        f'        <item name="android:textSize">@dimen/nj_text_heading</item>',
+        '        <item name="android:textColor">@color/nj_text</item>',
+        '        <item name="android:gravity">center_vertical</item>',
+        '        <item name="android:background">@color/nj_bg</item>',
+        '    </style>',
+        '    <style name="NijaCard">',
+        '        <item name="android:background">@drawable/nj_card_bg</item>',
+        f'        <item name="android:padding">@dimen/nj_space_l</item>',
+        f'        <item name="android:layout_marginBottom">@dimen/nj_space_s</item>',
+        '    </style>',
+        '    <style name="NijaListRow">',
+        f'        <item name="android:minHeight">@dimen/nj_size_listRow</item>',
+        f'        <item name="android:paddingStart">@dimen/nj_space_l</item>',
+        f'        <item name="android:paddingEnd">@dimen/nj_space_l</item>',
+        '        <item name="android:gravity">center_vertical</item>',
+        '        <item name="android:background">?android:attr/selectableItemBackground</item>',
+        '    </style>',
+        '    <style name="NijaBottomBar">',
+        f'        <item name="android:minHeight">@dimen/nj_size_bottomBar</item>',
+        '        <item name="android:background">@color/nj_surface</item>',
+        '        <item name="android:gravity">center</item>',
+        '    </style>',
+        '    <style name="NijaText" />',
+        '    <style name="NijaText.Title">',
+        f'        <item name="android:textSize">@dimen/nj_text_title</item>',
+        '        <item name="android:textColor">@color/nj_text</item>',
+        '        <item name="android:textStyle">bold</item>',
+        '    </style>',
+        '    <style name="NijaText.Body">',
+        f'        <item name="android:textSize">@dimen/nj_text_body</item>',
+        '        <item name="android:textColor">@color/nj_text</item>',
+        '    </style>',
+        '    <style name="NijaText.Caption">',
+        f'        <item name="android:textSize">@dimen/nj_text_caption</item>',
+        '        <item name="android:textColor">@color/nj_text_muted</item>',
+        '    </style>',
+        '    <style name="NijaText.Empty">',
+        f'        <item name="android:textSize">@dimen/nj_text_body</item>',
+        '        <item name="android:textColor">@color/nj_text_muted</item>',
+        f'        <item name="android:padding">@dimen/nj_space_xl</item>',
+        '        <item name="android:gravity">center</item>',
+        '    </style>',
+        "</resources>",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def card_drawable(tokens: dict) -> str:
+    """Rounded surface for NijaCard: a shape drawable, not a shadow."""
+    r = tokens["radius"]["card"]
+    lines = ['<?xml version="1.0" encoding="utf-8"?>', HEADER.strip(),
+             '<shape xmlns:android="http://schemas.android.com/apk/res/android" '
+             'android:shape="rectangle">',
+             f'    <corners android:radius="{r}dp" />',
+             '    <solid android:color="@color/nj_surface" />',
+             '    <stroke android:width="1dp" android:color="@color/nj_border" />',
+             "</shape>"]
     return "\n".join(lines) + "\n"
 
 
@@ -57,6 +138,8 @@ def build() -> dict:
         OUT / "values" / "colors.xml": colors_xml(tokens, "dark"),
         OUT / "values-night" / "colors.xml": colors_xml(tokens, "amoled"),
         OUT / "values" / "dimens.xml": dimens_xml(tokens),
+        OUT / "values" / "styles.xml": styles_xml(tokens),
+        OUT / "drawable" / "nj_card_bg.xml": card_drawable(tokens),
     }
 
 

@@ -8,11 +8,12 @@
     <dimen name="nj_space_xl">24dp</dimen>
     <dimen name="nj_space_xxl">32dp</dimen>
     <dimen name="nj_space_xxxl">48dp</dimen>
-    <dimen name="nj_radius_row">12dp</dimen>
-    <dimen name="nj_radius_card">12dp</dimen>
-    <dimen name="nj_radius_sheet">16dp</dimen>
-    <dimen name="nj_radius_hero">20dp</dimen>
+    <dimen name="nj_radius_row">16dp</dimen>
+    <dimen name="nj_radius_card">16dp</dimen>
+    <dimen name="nj_radius_sheet">20dp</dimen>
+    <dimen name="nj_radius_hero">24dp</dimen>
     <dimen name="nj_radius_circle">999dp</dimen>
+    <dimen name="nj_radius_pill">999dp</dimen>
     <dimen name="nj_text_display">56sp</dimen>
     <dimen name="nj_line_display">60sp</dimen>
     <dimen name="nj_text_metric">32sp</dimen>
@@ -29,5 +30,13 @@
     <dimen name="nj_line_caption">16sp</dimen>
     <dimen name="nj_text_mono">14sp</dimen>
     <dimen name="nj_line_mono">20sp</dimen>
+    <dimen name="nj_size_topBar">64dp</dimen>
+    <dimen name="nj_size_bottomBar">80dp</dimen>
+    <dimen name="nj_size_listRow">72dp</dimen>
+    <dimen name="nj_size_icon">24dp</dimen>
+    <dimen name="nj_size_iconLarge">32dp</dimen>
+    <dimen name="nj_size_emptyIcon">64dp</dimen>
+    <dimen name="nj_size_avatar">40dp</dimen>
+    <dimen name="nj_size_searchBar">52dp</dimen>
     <dimen name="nj_touch_min">48dp</dimen>
 </resources>
