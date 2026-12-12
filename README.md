@@ -76,3 +76,13 @@ interim and the two files here stay the source of truth.
 
 Apache-2.0 for the code. The name "Nijatva" and these icons are not covered by
 that licence — a fork must use its own name and its own icon.
+
+## Licence
+
+Nijatva is free software: you can redistribute it and/or modify it under the terms of the
+GNU General Public License as published by the Free Software Foundation, either version 3 of
+the License, or (at your option) any later version.
+
+It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even
+the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+[LICENSE](LICENSE) file for the full text.
