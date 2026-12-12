@@ -13,4 +13,17 @@
     <color name="nj_ok">#4C8C4A</color>
     <color name="nj_warn">#C98A28</color>
     <color name="nj_danger">#C0473F</color>
+    <color name="nj_surface_lowest">#000000</color>
+    <color name="nj_surface_low">#070707</color>
+    <color name="nj_surface_base">#0A0A0A</color>
+    <color name="nj_surface_high">#111111</color>
+    <color name="nj_surface_highest">#181818</color>
+    <color name="nj_accent_terracotta">#C2664B</color>
+    <color name="nj_on_accent_terracotta">#101010</color>
+    <color name="nj_accent_haldi">#E5A93C</color>
+    <color name="nj_on_accent_haldi">#101010</color>
+    <color name="nj_accent_indigo">#6C86FF</color>
+    <color name="nj_on_accent_indigo">#101010</color>
+    <color name="nj_accent_forest">#45B376</color>
+    <color name="nj_on_accent_forest">#101010</color>
 </resources>

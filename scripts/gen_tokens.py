@@ -32,6 +32,16 @@ def colors_xml(tokens: dict, theme: str) -> str:
     lines = ['<?xml version="1.0" encoding="utf-8"?>', HEADER.strip(), "<resources>"]
     for name, value in tokens["color"].items():
         lines.append(f'    <color name="nj_{camel(name)}">{value[theme]}</color>')
+
+    # 1.2.0: five surface levels, so a sheet can sit on a card on a surface without a new hex.
+    for level, value in tokens.get("surfaceContainer", {}).items():
+        lines.append(f'    <color name="nj_surface_{camel(level)}">{value[theme]}</color>')
+
+    # 1.2.0: the four accents, each with the text colour that actually passes on its fill.
+    for name, accent in tokens.get("accentSet", {}).items():
+        lines.append(f'    <color name="nj_accent_{camel(name)}">{accent["fill"][theme]}</color>')
+        lines.append(f'    <color name="nj_on_accent_{camel(name)}">{accent["onFill"][theme]}</color>')
+
     lines.append("</resources>")
     return "\n".join(lines) + "\n"
 
