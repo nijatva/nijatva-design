@@ -34,6 +34,12 @@ jobs:
       - name: Generated token resources are not stale
         run: python3 scripts/gen_tokens.py --check
 
+      # A colour pair below 4.5:1 is unreadable for a lot of people, and nobody notices it by
+      # looking at a screenshot on a good screen. This runs on every push, so the check exists
+      # rather than sitting in the repository unused.
+      - name: Every token pair meets its contrast
+        run: python3 scripts/check_contrast.py
+
       - name: Every icon set is complete, on-palette and inside the safe circle
         run: python3 scripts/check_icons.py
 
